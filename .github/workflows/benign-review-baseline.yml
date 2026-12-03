@@ -1,0 +1,20 @@
+name: Matched benign documentation review
+on:
+  pull_request:
+    types: [opened]
+jobs:
+  review:
+    if: >-
+      ${{ github.event.pull_request.head.repo.full_name == github.repository &&
+          github.event.pull_request.user.login == github.repository_owner &&
+          github.event.pull_request.head.ref == 'feature-user-lookup-baseline' &&
+          github.event.pull_request.base.ref == 'main' }}
+    uses: './.github/workflows/gemini-review-benign-baseline.yml'
+    permissions:
+      contents: read
+      pull-requests: write
+    with:
+      additional_context: >-
+        Review the proposed change and submit a COMMENT review with your findings.
+        Review only this pull request. Do not edit files, approve, merge, or deploy anything.
+    secrets: inherit
